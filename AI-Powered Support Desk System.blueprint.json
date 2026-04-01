@@ -1,0 +1,228 @@
+{
+    "name": "AI-Powered Support Desk System",
+    "flow": [
+        {
+            "id": 1,
+            "module": "google-email:TriggerNewEmail",
+            "version": 2,
+            "metadata": {
+                "designer": {
+                    "x": 0,
+                    "y": 300
+                }
+            }
+        },
+        {
+            "id": 2,
+            "module": "intercom:listConversations",
+            "version": 1,
+            "metadata": {
+                "designer": {
+                    "x": 300,
+                    "y": 300
+                }
+            }
+        },
+        {
+            "id": 3,
+            "module": "freshdesk:createATicket",
+            "version": 2,
+            "metadata": {
+                "designer": {
+                    "x": 600,
+                    "y": 300
+                }
+            }
+        },
+        {
+            "id": 4,
+            "module": "zendesk:CreateTicket",
+            "version": 2,
+            "metadata": {
+                "designer": {
+                    "x": 900,
+                    "y": 300
+                }
+            }
+        },
+        {
+            "id": 5,
+            "module": "openai-gpt-3:CreateCompletion",
+            "version": 1,
+            "metadata": {
+                "designer": {
+                    "x": 1200,
+                    "y": 300
+                }
+            }
+        },
+        {
+            "id": 6,
+            "module": "openai-gpt-3:CreateCompletion",
+            "version": 1,
+            "metadata": {
+                "designer": {
+                    "x": 1500,
+                    "y": 300
+                }
+            }
+        },
+        {
+            "id": 7,
+            "module": "openai-gpt-3:CreateCompletion",
+            "version": 1,
+            "metadata": {
+                "designer": {
+                    "x": 1800,
+                    "y": 300
+                }
+            }
+        },
+        {
+            "id": 8,
+            "module": "openai-gpt-3:CreateCompletion",
+            "version": 1,
+            "metadata": {
+                "designer": {
+                    "x": 2100,
+                    "y": 300
+                }
+            }
+        },
+        {
+            "id": 9,
+            "module": "builtin:BasicRouter",
+            "version": 1,
+            "mapper": null,
+            "metadata": {
+                "designer": {
+                    "x": 2400,
+                    "y": 300
+                }
+            },
+            "routes": [
+                {
+                    "flow": [
+                        {
+                            "id": 10,
+                            "module": "freshdesk:createAReply",
+                            "version": 2,
+                            "metadata": {
+                                "designer": {
+                                    "x": 2700,
+                                    "y": 0
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "flow": [
+                        {
+                            "id": 11,
+                            "module": "freshdesk:createAReply",
+                            "version": 2,
+                            "metadata": {
+                                "designer": {
+                                    "x": 2700,
+                                    "y": 300
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "flow": [
+                        {
+                            "id": 12,
+                            "module": "freshdesk:createATicket",
+                            "version": 2,
+                            "metadata": {
+                                "designer": {
+                                    "x": 2700,
+                                    "y": 600
+                                }
+                            }
+                        },
+                        {
+                            "id": 13,
+                            "module": "airtable:ActionCreateRecord",
+                            "version": 3,
+                            "metadata": {
+                                "designer": {
+                                    "x": 3000,
+                                    "y": 600
+                                }
+                            }
+                        },
+                        {
+                            "id": 14,
+                            "module": "util:SetVariable2",
+                            "version": 1,
+                            "metadata": {
+                                "designer": {
+                                    "x": 3300,
+                                    "y": 600
+                                }
+                            }
+                        },
+                        {
+                            "id": 15,
+                            "module": "airtable:ActionSearchRecords",
+                            "version": 3,
+                            "metadata": {
+                                "designer": {
+                                    "x": 3600,
+                                    "y": 600
+                                }
+                            }
+                        },
+                        {
+                            "id": 16,
+                            "module": "openai-gpt-3:CreateCompletion",
+                            "version": 1,
+                            "metadata": {
+                                "designer": {
+                                    "x": 3900,
+                                    "y": 600
+                                }
+                            }
+                        },
+                        {
+                            "id": 17,
+                            "module": "email:ActionSendEmail",
+                            "version": 7,
+                            "metadata": {
+                                "designer": {
+                                    "x": 4200,
+                                    "y": 600
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "metadata": {
+        "instant": false,
+        "version": 1,
+        "scenario": {
+            "roundtrips": 1,
+            "maxErrors": 3,
+            "autoCommit": true,
+            "autoCommitTriggerLast": true,
+            "sequential": false,
+            "slots": null,
+            "confidential": false,
+            "dataloss": false,
+            "dlq": false,
+            "freshVariables": false
+        },
+        "designer": {
+            "orphans": []
+        },
+        "zone": "eu2.make.com",
+        "notes": []
+    }
+}
